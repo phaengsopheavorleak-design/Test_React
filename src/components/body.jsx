@@ -1,9 +1,21 @@
-import React from 'react'
+import { useState } from 'react'
 
-export const Body = () => {
+const Body = () => {
+  const [isOpen, setIsOpen] = useState(false)
+
   return (
-    <div>
-        <h1>Body Component</h1>
+    <div style={{
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      minHeight: '80vh',
+      textAlign: 'center',
+      padding: '2rem',
+    }}>
+      
     </div>
   )
 }
+
+export { Body }

@@ -1,24 +1,31 @@
-import { useState } from 'react'
-import './App.css'
-import Navbar from './components/navbar'
 import { Routes, Route } from 'react-router-dom'
+import Navbar from './components/navbar'
 import { Home } from './page/Home'
-import { Contact } from './page/Contact'
-import { Service } from './page/Service'
-import { About } from './page/About'
+import { Menu } from './page/Menu'
+import { Local } from './page/Local'
+import { Body } from './components/body'
+import { Footer } from './components/Footer'
 
 function App() {
-  const fruits = ['Apple', 'Banana', 'Cherry', 'Date', 'Elderberry'];
-
   return (
     <>
       <Navbar />
+
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path='/about' element={<About/>}></Route>
-        <Route path="/services" element={<Service />} />
-        <Route path="/contact" element={<Contact />} />
+        {/* Home Page */}
+        <Route path="/" element={
+          <>
+            <Home />
+            <Body />
+          </>
+        } />
+
+        {/* Menu Page */}
+        <Route path="/menu" element={<Menu />} />
+        {/* Local Food Page */}
+        <Route path="/local" element={<Local />} />
       </Routes>
+      <Footer />
     </>
   )
 }
